@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogScope, ModelCatalog, modelsFromProvider } from "./catalog";
+import { catalogScope, fallbackModels, ModelCatalog, modelsFromProvider } from "./catalog";
 import { endpointUrl } from "../transport/protocol";
 
 test("routes Go Gemini discovery with fresh, missing, or unavailable metadata", async () => {
@@ -145,7 +145,7 @@ test("enriches discovery-only Go models mirrored from Console canonicals", async
   const kimi = byId.get("kimi-k2.6");
   assert.deepEqual({ name: kimi?.name, family: kimi?.family, context: kimi?.contextLength, image: kimi?.imageInput, reasoning: kimi?.reasoning, effort: kimi?.reasoningOptions?.[0]?.type, cost: kimi?.cost, endpoint: kimi?.endpoint }, {
     name: "Kimi K2.6",
-    family: "kimi-k2",
+    family: "kimi",
     context: 262_144,
     image: true,
     reasoning: true,
@@ -257,4 +257,11 @@ test("invalidates a fresh public catalog when the authenticated account changes"
   await catalog.refresh("console", first, false);
   assert.equal(catalog.isFresh("console", 60_000, catalogScope("console", first, false)), true);
   assert.equal(catalog.isFresh("console", 60_000, catalogScope("console", second, false)), false);
+});
+
+test("bundled fallback catalog uses currently served Go ids", () => {
+  const go = fallbackModels("go").map((model) => model.id);
+  assert.deepEqual(go, ["kimi-k3.1-pro", "deepseek-v4.1-flash", "minimax-m3", "qwen3.7-plus", "glm-5.3", "kimi-k3"]);
+  assert.equal(go.includes("kimi-k2.6"), false);
+  assert.deepEqual(fallbackModels("console"), []);
 });

@@ -103,7 +103,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
     "minimax-m2.5": {
       id: "minimax-m2.5",
       name: "MiniMax-M2.5",
-      family: "minimax",
+      family: "minimax-m",
       limit: { context: 204_800, output: 131_072 },
       reasoning: true,
       reasoning_options: [],
@@ -114,7 +114,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
     "kimi-k2.5": {
       id: "kimi-k2.5",
       name: "Kimi K2.5",
-      family: "kimi-k2",
+      family: "kimi",
       limit: { context: 262_144, output: 65_536 },
       reasoning: true,
       reasoning_options: [{ type: "toggle" }],
@@ -141,7 +141,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
       id: "glm-5",
       name: "GLM-5",
       family: "glm",
-      limit: { context: 204_800, output: 131_072 },
+      limit: { context: 202_752, output: 131_072 },
       reasoning: true,
       // Mirrors the live-verified glm-5.1/5.2/5.3 effort set (see above).
       reasoning_options: [{ type: "effort", values: ["low", "high", "max"] }],
@@ -152,7 +152,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
     "qwen3.5-plus": {
       id: "qwen3.5-plus",
       name: "Qwen3.5 Plus",
-      family: "qwen",
+      family: "qwen-plus",
       limit: { context: 262_144, output: 65_536 },
       reasoning: true,
       reasoning_options: [{ type: "toggle" }, { type: "budget_tokens" }],
@@ -205,7 +205,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
     "kimi-k2.6": {
       id: "kimi-k2.6",
       name: "Kimi K2.6",
-      family: "kimi-k2",
+      family: "kimi",
       limit: { context: 262_144, output: 65_536 },
       reasoning: true,
       reasoning_options: [{ type: "toggle" }],
@@ -230,7 +230,7 @@ const SUPPLEMENTAL_MODELS: Readonly<Record<"opencode" | "opencode-go", Readonly<
     "qwen3.6-plus": {
       id: "qwen3.6-plus",
       name: "Qwen3.6 Plus",
-      family: "qwen",
+      family: "qwen-plus",
       limit: { context: 262_144, output: 65_536 },
       reasoning: true,
       reasoning_options: [{ type: "toggle" }, { type: "budget_tokens" }],
