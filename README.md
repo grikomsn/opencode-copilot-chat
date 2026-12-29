@@ -37,13 +37,13 @@ This native VS Code `LanguageModelChatProvider` registers Console and Go as sepa
 
 Marketplace installations receive updates through VS Code. Manual VSIX installations can be updated by installing the newest release asset.
 
+Composer controls override workspace defaults; ordered effort controls default to High, binary controls default On, and Qwen defaults Auto.
+
+Context token counts are estimates. Tool-result text, tool arguments, thinking, and image inputs are included in context budgeting. If the service rejects a full context window, run `/compact` in Copilot Chat, reduce attachments or tool output, or start a new chat.
+
 ### Moving from the previous extension
 
 Version 1.0.0 starts a new listing with ID `grikomsn.opencode-bridge-for-copilot-chat`. Disable or uninstall `grikomsn.opencode-bridge-copilot-chat` before installing the new extension to avoid duplicate providers and commands. Sign in again or re-enter your API keys in the new extension; its Secret Storage and local usage state are separate. Existing `opencode.*` workspace settings retain their names.
-
-Composer controls override workspace defaults; ordered effort controls default to High, binary controls default On, and Qwen defaults Auto. Console and Go use each entry's authenticated live catalog, while a Console device-code profile shows only models enabled for the account's organization — scoped by Console at sign-in when it grants org scope, otherwise picked explicitly (single-organization accounts self-select; there is no silent default). Click the OpenCode status-bar item to inspect tokens for the most recently used entry.
-
-Context token counts are estimates. Tool-result text, tool arguments, thinking, and image inputs are included in context budgeting. If the service rejects a full context window, run `/compact` in Copilot Chat, reduce attachments or tool output, or start a new chat.
 
 ## Documentation
 
