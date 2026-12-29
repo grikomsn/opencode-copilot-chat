@@ -4,6 +4,7 @@
 // catalog, diffs them against the bundled supplemental mirrors, and re-mirrors
 // mirror entries whose canonical upstream catalog entry now exists (mirrors
 // only ever copy data a canonical entry already publishes; nothing is guessed).
+// Fields annotated with a comment are live-verified and are never overwritten.
 // Routing heuristics, thinking families, display names, and pruning decisions
 // are reported for manual review.
 //
@@ -18,6 +19,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyPins } from "./mirror-pins.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const METADATA_FILE = path.join(ROOT, "src/models/metadata.ts");
@@ -240,7 +242,8 @@ const main = async () => {
       (isLive ? liveOnly : dead).push(`${entry.provider}/${entry.key}`);
       continue;
     }
-    const fresh = serializeMirror(entry.key, canonicalEntry[entry.key]);
+    const { text: fresh, overridden } = applyPins(entry.raw, serializeMirror(entry.key, canonicalEntry[entry.key]));
+    if (overridden.length) log(`Kept live-verified fields that differ from models.dev (manual review): ${entry.provider}/${entry.key}: ${overridden.join(", ")}`);
     if (fresh !== entry.raw) {
       remirrored.push(entry.key);
       entry.next = fresh;
@@ -308,8 +311,7 @@ async function createPullRequest(changedFiles) {
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
+}).finally(() => {
+  // The report becomes the resync PR body, so write it only once main settles.
+  if (reportPath) writeFileSync(reportPath, `${report.join("\n")}\n`);
 });
-
-if (reportPath) {
-  writeFileSync(reportPath, `${report.join("\n")}\n`);
-}
