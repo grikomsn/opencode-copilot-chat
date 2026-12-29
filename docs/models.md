@@ -63,17 +63,15 @@ Live catalog results remain authoritative when they differ from this snapshot.
 ## Context window size
 
 Each model entry exposes a Context Window control in the Copilot Chat model
-picker (`src/models/options.ts`). The options are Auto (the default), fixed
-64K, 128K, and 200K tiers that fit below the model's advertised input limit,
-and Maximum. Auto and Maximum keep the default behavior.
+picker (`src/models/options.ts`): Auto, fixed tiers below the model's input
+limit, and Maximum.
+[Context Window control](https://github.com/copilot-chat-userland/kit/blob/main/docs/context-window.md)
+describes the tiers, how older turns are trimmed, and how the context indicator
+reads the selection.
 
-A specific tier acts as a local upper limit: the selection is stored per model
-by VS Code, never exceeds the model's advertised input limit, and when the
-converted request exceeds the selected tier the oldest conversation turns are
-trimmed before the request is built (`src/kit/history-trim.ts`), across
-all four endpoint dialects. The first turn, the current turn, and tool-call
-adjacency are always preserved, and models without a fitting tier keep their
-picker unchanged.
+Tiers fit below the model's advertised input limit, and trimming applies across
+all four endpoint dialects. Thinking Budget remains available by right-clicking
+the model in **Chat: Manage Language Models**.
 
 ## Pricing
 
@@ -92,41 +90,14 @@ is available, the extension falls back to the official rates below
 
 Prices never override the discovered catalog values; they only fill gaps.
 
-### Context indicator compatibility
-
-Auto uses the model's registered input budget. The context indicator shows that
-input budget plus the response reserve; a numeric context tier replaces only
-the input budget. Auto is stored as `"auto"`, because VS Code interprets numeric
-zero as a zero-token input window. If an existing chat still shows only the
-output limit after upgrading, select Auto again in its Context Window control
-to replace a saved zero selection.
-
-Context Window uses the dedicated tokens group so it remains visible beside
-reasoning controls. VS Code renders only one enum property per group.
-Thinking Budget remains available by right-clicking the model in **Chat: Manage Language Models**.
-
 ## Copilot SDK sessions
 
-The **Copilot** session runtime uses a separate model-discovery path from
-ordinary **Local** chat. Its BYOK bridge discovers effort options specifically
-from `configurationSchema.properties.reasoningEffort`. Keep that property
-separate from Context Window and other controls, with the model's supported
-values and a default from that list.
-
-In VS Code 1.141, the SDK picker further restricts efforts to `none`, `minimal`,
-`low`, `medium`, `high`, `xhigh`, `max`, and `ultra`. Each model exposes only the
-intersection with its own supported list. The extension continues translating
-selected efforts to the provider's native request fields.
+[Copilot SDK sessions](https://github.com/copilot-chat-userland/kit/blob/main/docs/copilot-sdk-sessions.md)
+discover reasoning efforts through a separate path from Local chat and accept a
+fixed set of effort names.
 
 OpenCode's native `off`, `on`, and `auto` choices remain available in Local
-chat, but the SDK picker filters them out. Toggle-only models therefore have
-no SDK Thinking Level control, and graded models omit Off in SDK sessions.
-Use Local chat for those choices, Thinking Budget, and Context Window; the
-SDK picker does not expose the separate budget or context controls.
-
-After installing an extension update, restart VS Code or reload every open
-window so the shared BYOK bridge receives fresh model metadata.
-
-References: [VS Code BYOK discovery](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostByokLmHandler.ts),
-[SDK Thinking Level filtering](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/platform/agentHost/node/copilot/copilotAgent.ts#L2757),
-and [accepted agent-host effort tiers](https://github.com/microsoft/vscode/blob/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/src/vs/platform/agentHost/common/reasoningEffort.ts).
+chat, but the SDK picker filters them out. Toggle-only models therefore have no
+SDK Thinking Level control, and graded models omit Off in SDK sessions. Use
+Local chat for those choices, Thinking Budget, and Context Window; the SDK
+picker does not expose the separate budget or context controls.
