@@ -7,7 +7,7 @@ OpenCode Go, and OpenCode Console as native Copilot Chat language-model
 providers. It targets Node.js 22+ and VS Code 1.125+.
 
 - `src/extension.ts`: activation and dependency wiring
-- `src/kit/`: shared [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
+- `src/kit/`: shared [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
 - `src/commands/`: sign-in, management, diagnostics, connection, and model commands
 - `src/provider.ts`: language-model provider facade, model discovery, request lifecycle, and usage capture
 - `src/provider/`: message conversion, request construction, and VS Code response projection

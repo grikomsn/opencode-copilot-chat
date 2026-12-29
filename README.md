@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/grikomsn/opencode-copilot-chat/main/assets/cover.jpg" alt="OpenCode and GitHub Copilot" width="960">
+  <img src="https://raw.githubusercontent.com/copilot-chat-userland/opencode/main/assets/cover.jpg" alt="OpenCode and GitHub Copilot" width="960">
 </p>
 
 <h1 align="center">OpenCode Bridge for Copilot Chat</h1>
@@ -7,9 +7,9 @@
 <p align="center">Use OpenCode Console and OpenCode Go models directly from the GitHub Copilot Chat model picker in Visual Studio Code.</p>
 
 <p align="center">
-  <a href="https://github.com/grikomsn/opencode-copilot-chat/releases/latest"><img src="https://img.shields.io/github/v/release/grikomsn/opencode-copilot-chat?style=flat-square&logo=github&label=Release" alt="Latest GitHub release"></a>
-  <a href="https://github.com/grikomsn/opencode-copilot-chat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/grikomsn/opencode-copilot-chat/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-  <a href="https://github.com/grikomsn/opencode-copilot-chat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/grikomsn/opencode-copilot-chat?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/copilot-chat-userland/opencode/releases/latest"><img src="https://img.shields.io/github/v/release/copilot-chat-userland/opencode?style=flat-square&logo=github&label=Release" alt="Latest GitHub release"></a>
+  <a href="https://github.com/copilot-chat-userland/opencode/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/copilot-chat-userland/opencode/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/copilot-chat-userland/opencode/blob/main/LICENSE"><img src="https://img.shields.io/github/license/copilot-chat-userland/opencode?style=flat-square" alt="MIT license"></a>
 </p>
 
 This native VS Code `LanguageModelChatProvider` registers Console and Go as separate provider groups and streams their responses into Copilot Chat without a local proxy. VS Code 1.125 exposes the provider-entry configuration through the built-in Language Models UI; the packaged extension does not enable proposed APIs.
@@ -29,7 +29,7 @@ This native VS Code `LanguageModelChatProvider` registers Console and Go as sepa
 ## Quick start
 
 1. Install [OpenCode Bridge for Copilot Chat](https://marketplace.visualstudio.com/items?itemName=grikomsn.opencode-bridge-for-copilot-chat) from the Visual Studio Marketplace. You need VS Code 1.125 or newer and GitHub Copilot Chat.
-2. Alternatively, run `code --install-extension grikomsn.opencode-bridge-for-copilot-chat`. For manual installation, download the `.vsix` from the [latest GitHub release](https://github.com/grikomsn/opencode-copilot-chat/releases/latest) and run `code --install-extension ./opencode-bridge-for-copilot-chat-<version>.vsix --force`.
+2. Alternatively, run `code --install-extension grikomsn.opencode-bridge-for-copilot-chat`. For manual installation, download the `.vsix` from the [latest GitHub release](https://github.com/copilot-chat-userland/opencode/releases/latest) and run `code --install-extension ./opencode-bridge-for-copilot-chat-<version>.vsix --force`.
 3. For Console or Go, open **Manage Language Models**, choose **Add Models**, select the provider, name the entry, and paste its service-account API key. Both Console and Go entries can instead reference an OpenCode account by profile ID: Console may use a device-code sign-in, and Go accepts either a device-code profile or an account-scoped Go key.
 4. For device-code sign-in, run **OpenCode: Add Console Account**, choose a profile ID, then add a Console (or Go) entry in **Manage Language Models** with the same profile ID and no API key.
 5. Optional: key entries are scoped by their key fingerprint, so rotating a key re-scopes authentication and usage automatically.
@@ -47,16 +47,16 @@ Context token counts are estimates. Tool-result text, tool arguments, thinking, 
 
 ## Documentation
 
-- [Setup, commands, settings, and troubleshooting](https://github.com/grikomsn/opencode-copilot-chat/blob/main/docs/setup.md)
-- [Models and pricing](https://github.com/grikomsn/opencode-copilot-chat/blob/main/docs/models.md)
-- [Credential handling and security](https://github.com/grikomsn/opencode-copilot-chat/blob/main/docs/security.md)
-- [Development and releases](https://github.com/grikomsn/opencode-copilot-chat/blob/main/docs/development.md)
+- [Setup, commands, settings, and troubleshooting](https://github.com/copilot-chat-userland/opencode/blob/main/docs/setup.md)
+- [Models and pricing](https://github.com/copilot-chat-userland/opencode/blob/main/docs/models.md)
+- [Credential handling and security](https://github.com/copilot-chat-userland/opencode/blob/main/docs/security.md)
+- [Development and releases](https://github.com/copilot-chat-userland/opencode/blob/main/docs/development.md)
 
 ## Related projects
 
-- [Codex Bridge for Copilot Chat](https://github.com/grikomsn/openai-oauth-copilot-chat)
-- [Grok for GitHub Copilot Chat](https://github.com/grikomsn/grok-copilot-chat)
-- [Ollama Cloud for GitHub Copilot Chat](https://github.com/grikomsn/ollama-cloud-copilot-chat)
+- [Codex Bridge for Copilot Chat](https://github.com/copilot-chat-userland/codex-bridge)
+- [Grok for GitHub Copilot Chat](https://github.com/copilot-chat-userland/grok)
+- [Ollama Cloud for GitHub Copilot Chat](https://github.com/copilot-chat-userland/ollama-cloud)
 - [Poolside for GitHub Copilot Chat](https://github.com/grikomsn/poolside-copilot-chat)
 
 Unofficial project; not affiliated with OpenCode, GitHub, or Microsoft. OpenCode account limits and charges still apply. Licensed under [MIT](LICENSE).
