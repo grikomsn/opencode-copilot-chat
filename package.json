@@ -8,12 +8,12 @@
   "icon": "assets/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/grikomsn/opencode-copilot-chat.git"
+    "url": "https://github.com/copilot-chat-userland/opencode.git"
   },
   "bugs": {
-    "url": "https://github.com/grikomsn/opencode-copilot-chat/issues"
+    "url": "https://github.com/copilot-chat-userland/opencode/issues"
   },
-  "homepage": "https://github.com/grikomsn/opencode-copilot-chat#readme",
+  "homepage": "https://github.com/copilot-chat-userland/opencode#readme",
   "engines": {
     "vscode": "^1.125.0"
   },
